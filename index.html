@@ -334,11 +334,10 @@ var ZAP = "5519997957925";
 // c = confirmado com documento; p = ainda não confirmado
 function T(n,d,s,sabe,falta,q,aj){ return {n:n,d:d,s:s,sabe:sabe,falta:falta||["Data e cidade de nascimento.","Com quem casou e os nomes dos filhos."],q:q||"Você conhece? Conte o que sabe!",aj:aj}; }
 var P = {
- lorrany:T("Lorrany Prado Quirino","Nasceu em 1998, em Juazeiro do Norte/CE","c",["Certidão de casamento lida: filha de Carlos Alberto Alves Quirino e Maria Eunice Prado Santos Quirino.","Casou com o Alef em 31/03/2024 (casamento religioso com efeito civil, registrado em Engenheiro Coelho/SP). Os dois mantiveram os nomes de solteiro."],["A certidão de nascimento dela mostra os avós dos dois lados."],"","Mandou a certidão de casamento dos avós"),
+ lorrany:T("Lorrany Prado Quirino","Nasceu em 1998, em Juazeiro do Norte/CE","c",["Certidão de casamento lida: filha de Carlos Alberto Alves Quirino e Maria Eunice Prado Santos Quirino.","Casou com o Alef em 31/03/2024 (casamento religioso com efeito civil, registrado em Engenheiro Coelho/SP). Os dois mantiveram os nomes de solteiro.","É filha única de Carlos e Eunice."],["A certidão de nascimento dela mostra os avós dos dois lados."],"","Mandou a certidão de casamento dos avós"),
  alef:T("Alef Rayan Souza Valentina","Marido da Lorrany","c",["Casou com a Lorrany em 31/03/2024."],[],"","Está montando esta árvore"),
  carlos:T("Carlos Alberto Alves Quirino","Pai da Lorrany. Juazeiro do Norte/CE","c",["Aparece como pai na certidão de casamento da Lorrany (2024).","Uma rua de Juazeiro do Norte recebeu o nome dele, em homenagem (Lei municipal 6.034/2026)."],["Data e cidade de nascimento.","Os nomes dos pais dele e dos irmãos."],"Quem eram os pais do Carlos? De onde veio a família Quirino?"),
  eunice:T("Maria Eunice Prado Santos Quirino","Mãe da Lorrany. Nasceu em Itapipoca/CE","c",["Aparece como mãe na certidão de casamento da Lorrany (2024).","As carteiras de trabalho dela (1993 e 2018) dão os pais: Raimundo Nonato dos Santos e Lúcia Prado Santos. Hoje assina Maria Eunice Prado Andrade."],["Certidão de nascimento (Itapipoca).","Os irmãos dela."],"Em que ano a família foi de Itapipoca para Juazeiro do Norte?"),
- irmaoslor:T("Irmãos e irmãs da Lorrany","Ainda não anotados","p",[],["Nomes e datas de nascimento."],"Quem são os irmãos da Lorrany?"),
  avospat:T("Pais do Carlos (avós paternos)","Ainda não sabemos","p",[],["Nomes, datas e cidade."],"Quem eram os pais do Carlos Alberto Alves Quirino?"),
  irmaoscarlos:T("Irmãos do Carlos (tios)","Ainda não anotados","p",[],["Nomes e cidades."],"Quantos irmãos o Carlos teve? Quais os nomes?"),
  raimundo:T("Raimundo Nonato dos Santos","Avô materno. Nasceu em 1954, Itapipoca/CE","c",["Certidão de casamento lida: filho de José Maurício dos Santos e Maria Madalena dos Santos.","Casou com a Lúcia em 16/05/1974, em Itapipoca/CE."],["Os irmãos dele."],""),
@@ -353,7 +352,7 @@ var P = {
 };
 // Montagem: cada grupo é uma lista de "linhas"; cada linha é uma lista de casais (arrays de ids)
 var G = {
- nucleo:[["Lorrany e Alef",[["lorrany","alef"]]],["Pais",[["carlos","eunice"]]],["Irmãos da Lorrany",[["irmaoslor"]]]],
+ nucleo:[["Lorrany e Alef",[["lorrany","alef"]]],["Pais",[["carlos","eunice"]]]],
  quirino:[["Avós paternos",[["avospat"]]],["Pai",[["carlos"]]],["Irmãos do Carlos (tios)",[["irmaoscarlos"]]]],
  prado:[["Trisavós (pista, a confirmar)",[["saturnino","minera"]]],["Bisavós",[["jmauricio","mmadalena"],["joao","raimunda"]]],["Avós maternos",[["raimundo","lucia"]]],["Mãe",[["eunice"]]],["Irmãos da Eunice (tios)",[["irmaoseunice"]]]]
 };
@@ -368,7 +367,7 @@ var TAREFAS = [
  ["Certidão de nascimento (ou de casamento) do Carlos","Mostra os pais dele, os avós paternos da Lorrany."],
  ["Certidão de nascimento da Eunice (Itapipoca)","Confirma em registro os avós Raimundo e Lúcia."],
  ["Data e lugar do falecimento da bisavó Raimunda Cordeiro Prado","Ela já tinha falecido em 1974."],
- ["Nomes dos irmãos da Lorrany, da Eunice e do Carlos","Com datas e cidades, se souber."],
+ ["Nomes dos irmãos da Eunice e do Carlos","Com datas e cidades, se souber."],
  ["Fotos antigas com nome escrito atrás","Qualquer foto de avós, bisavós, casamentos, sítios, igrejas."],
  ["Gravar um áudio contando o que lembra","Pode ser de 1 minuto. Fale os nomes, os apelidos e as cidades."]
 ];
@@ -704,8 +703,7 @@ function montarTree(){
       PS("raimundo",[PS("jmauricio",[UNK("Pais de José Maurício dos Santos")]),PS("mmadalena",[UNK("Pais de Maria Madalena dos Santos")])]),
       PS("lucia",[PS("joao",[PS("saturnino"),PS("minera")]),PS("raimunda",[UNK("Pais de Raimunda Cordeiro Prado")])]),
       GR("Irmãos da Eunice (tios)",["irmaoseunice"])
-    ]),
-    GR("Irmãos da Lorrany",["irmaoslor"])
+    ])
   ]};
 }
 function quebra(t,max){ var w=String(t).split(" "),l=[""],i; for(i=0;i<w.length;i++){ if((l[l.length-1]+" "+w[i]).trim().length>max && l[l.length-1]) l.push(w[i]); else l[l.length-1]=(l[l.length-1]+" "+w[i]).trim(); } if(l.length>2){ l=[l[0],(l.slice(1).join(" ")).slice(0,max-1)+"…"]; } return l; }
