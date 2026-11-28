@@ -233,6 +233,7 @@ body{padding-bottom:6rem}
 <h2>🔒 Documentos de pessoas vivas (restritos)</h2>
 <p class="small">Estes documentos <b>nós temos guardados</b> e eles ajudaram a montar a árvore. Como são de pessoas vivas, aqui aparece só uma cópia <b>toda borrada</b>, sem nenhum dado. Nada é compartilhado. Se você também quiser mandar os seus documentos, pode ficar tranquilo: eles vão ser tratados do mesmo jeito.</p>
 <div class="docs restritos">
+<figure><img loading="lazy" src="docs/restritos/1998_nascimento_lorrany.jpg" alt="Documento restrito: nascimento da Lorrany"><figcaption><b>1998</b>: certidão de nascimento da Lorrany (Juazeiro do Norte/CE)</figcaption></figure>
 <figure><img loading="lazy" src="docs/restritos/2024_casamento_alef_lorrany.jpg" alt="Documento restrito: casamento de Alef e Lorrany"><figcaption><b>2024</b>: certidão de casamento de Alef e Lorrany</figcaption></figure>
 <figure><img loading="lazy" src="docs/restritos/1974_casamento_raimundo_lucia.jpg" alt="Documento restrito: casamento de Raimundo e Lúcia"><figcaption><b>1974</b>: certidão de casamento dos avós Raimundo e Lúcia (Itapipoca/CE)</figcaption></figure>
 </div>
@@ -338,12 +339,12 @@ var ZAP = "5519997957925";
 // c = confirmado com documento; p = ainda não confirmado
 function T(n,d,s,sabe,falta,q,aj){ return {n:n,d:d,s:s,sabe:sabe,falta:falta||["Data e cidade de nascimento.","Com quem casou e os nomes dos filhos."],q:q||"Você conhece? Conte o que sabe!",aj:aj}; }
 var P = {
- lorrany:T("Lorrany Prado Quirino","Nasceu em 1998, em Juazeiro do Norte/CE","c",["Certidão de casamento lida: filha de Carlos Alberto Alves Quirino e Maria Eunice Prado Santos Quirino.","Casou com o Alef em 31/03/2024 (casamento religioso com efeito civil, registrado em Engenheiro Coelho/SP). Os dois mantiveram os nomes de solteiro.","É filha única de Carlos e Eunice."],["A certidão de nascimento dela mostra os avós dos dois lados."],"","Mandou a certidão de casamento dos avós"),
+ lorrany:T("Lorrany Prado Quirino","Nasceu em 1998, em Juazeiro do Norte/CE","c",["Certidões de nascimento (1998) e de casamento (2024) lidas: filha de Carlos Alberto Alves Quirino e Maria Eunice Prado Santos Quirino. Foi o pai quem a registrou.","Casou com o Alef em 31/03/2024 (casamento religioso com efeito civil, registrado em Engenheiro Coelho/SP). Os dois mantiveram os nomes de solteiro.","É filha única de Carlos e Eunice."],["Nada por enquanto: a certidão de nascimento já trouxe os quatro avós."],"","Mandou a certidão de casamento dos avós"),
  alef:T("Alef Rayan Souza Valentina","Marido da Lorrany","c",["Casou com a Lorrany em 31/03/2024."],[],"","Está montando esta árvore"),
- carlos:T("Carlos Alberto Alves Quirino","Pai da Lorrany. Juazeiro do Norte/CE","c",["Aparece como pai na certidão de casamento da Lorrany (2024).","Uma rua de Juazeiro do Norte recebeu o nome dele, em homenagem (Lei municipal 6.034/2026)."],["Data e cidade de nascimento.","Os nomes dos pais dele e dos irmãos."],"Quem eram os pais do Carlos? De onde veio a família Quirino?"),
+ carlos:T("Carlos Alberto Alves Quirino","Pai da Lorrany. Juazeiro do Norte/CE","c",["Aparece como pai na certidão de casamento da Lorrany (2024).","Uma rua de Juazeiro do Norte recebeu o nome dele, em homenagem (Lei municipal 6.034/2026).","Filho de Damião Quirino da Silva e Maria Alves Vanderley (certidão de nascimento da Lorrany, 1998)."],["Data e cidade de nascimento.","Os nomes dos pais dele e dos irmãos."],"Quem eram os pais do Carlos? De onde veio a família Quirino?"),
  eunice:T("Maria Eunice Prado Santos Quirino","Mãe da Lorrany. Nasceu em Itapipoca/CE","c",["Aparece como mãe na certidão de casamento da Lorrany (2024).","As carteiras de trabalho dela (1993 e 2018) dão os pais: Raimundo Nonato dos Santos e Lúcia Prado Santos. Hoje assina Maria Eunice Prado Andrade."],["Certidão de nascimento (Itapipoca).","Os irmãos dela."],"Em que ano a família foi de Itapipoca para Juazeiro do Norte?"),
- avospat:T("Avô paterno (marido da vó Maria)","Ainda não sabemos","p",["Em 2022 a vó Maria já era viúva. Os filhos usam o sobrenome Quirino, que deve vir dele."],["Nome completo, datas e cidade."],"Como se chamava o marido da vó Maria? Era ele o Quirino?"),
- mariaavs:T("Maria Alves Vanderley e Silva","Provável avó paterna (mãe do Carlos). Caririaçu/CE, por volta de 1934 a 2022","c",["Certidão de óbito lida (enviada pela Lorrany em 28/11/2026): natural de Caririaçu/CE, viúva, faleceu em 20/02/2022, aos 87 anos, no hospital de Caririaçu, e foi sepultada no cemitério do Sítio Monte Serra.","Filha de José Alves da Silva e Laura Vanderley.","Filhos citados no óbito: Laura Alves Teotonio, José Alves Quirino, José Cícero Alves Quirino, Josefa Alves Rattes, Maria Auxiliadora Alves Vidal e Helena Alves Quirino."],["Confirmar em documento que ela é a mãe do Carlos: o nome dele não aparece entre os filhos citados no óbito.","O nome do marido."],"A vó Maria era a mãe do Carlos? O Carlos já tinha falecido em 2022?"),
+ avospat:T("Damião Quirino da Silva","Avô paterno (pai do Carlos)","c",["Certidão de nascimento da Lorrany (1998) lida: avô paterno.","É dele que vem o sobrenome Quirino. Em 2022 a vó Maria já era viúva, então ele faleceu antes."],["Datas, cidade, óbito e os pais dele."],"Que lembranças vocês têm do vô Damião? Ele era de Caririaçu?"),
+ mariaavs:T("Maria Alves Vanderley e Silva","Avó paterna (mãe do Carlos). Caririaçu/CE, por volta de 1934 a 2022","c",["Certidão de óbito lida (enviada pela Lorrany em 28/11/2026): natural de Caririaçu/CE, viúva, faleceu em 20/02/2022, aos 87 anos, no hospital de Caririaçu, e foi sepultada no cemitério do Sítio Monte Serra.","Filha de José Alves da Silva e Laura Vanderley.","A certidão de nascimento da Lorrany (1998) confirma: avós paternos Damião Quirino da Silva e Maria Alves Vanderley.","Filhos citados no óbito: Laura Alves Teotonio, José Alves Quirino, José Cícero Alves Quirino, Josefa Alves Rattes, Maria Auxiliadora Alves Vidal e Helena Alves Quirino."],["Por que o Carlos não aparece entre os filhos citados no óbito (já tinha falecido?)."],"Que lembranças vocês têm da vó Maria?"),
  josealvess:T("José Alves da Silva","Bisavô (pai da vó Maria)","c",["Aparece como pai no óbito da vó Maria (2022)."],["Datas, cidade e os pais dele."],"Alguém lembra do bisavô José Alves?"),
  lauravand:T("Laura Vanderley","Bisavó (mãe da vó Maria)","c",["Aparece como mãe no óbito da vó Maria (2022)."],["Datas, cidade e os pais dela."],"De onde vinha a família Vanderley?"),
  irmaoscarlos:T("Irmãos do Carlos (tios)","Filhos da vó Maria","p",["Pelo óbito da vó Maria (2022): Laura Alves Teotonio, José Alves Quirino, José Cícero Alves Quirino, Josefa Alves Rattes, Maria Auxiliadora Alves Vidal e Helena Alves Quirino."],["Confirmar que são irmãos do Carlos.","Cidades e famílias de cada um."],"Faltou algum irmão do Carlos?"),
@@ -371,9 +372,8 @@ var HIST = [
  {t:"🔤 De onde vem o sobrenome Quirino",x:"Ainda não sabemos nada sobre a origem da família Quirino. Toda lembrança ajuda: de onde vieram, quem foram os mais velhos, apelidos.",q:"Quem era o Quirino mais antigo de que vocês ouviram falar?"}
 ];
 var TAREFAS = [
- ["Certidão de nascimento da Lorrany","Ela traz os quatro avós e abre os dois lados da árvore."],
- ["Certidão de nascimento (ou de casamento) do Carlos","Mostra os pais dele e confirma que a vó Maria Alves Vanderley e Silva é a mãe dele."],
- ["Nome do marido da vó Maria (o avô Quirino)","Ela era viúva em 2022."],
+ ["Certidão de óbito do vô Damião Quirino da Silva","Mostra quando e onde morreu e o nome dos pais dele."],
+ ["Certidão de nascimento ou de óbito do Carlos","Mostra datas e lugares do pai da Lorrany."],
  ["Certidão de nascimento da Eunice (Itapipoca)","Confirma em registro os avós Raimundo e Lúcia."],
  ["Data e lugar do falecimento da bisavó Raimunda Cordeiro Prado","Ela já tinha falecido em 1974."],
  ["Nomes dos irmãos da Eunice e do Carlos","Com datas e cidades, se souber."],
@@ -514,13 +514,13 @@ function verNoMapa(id){
 // null = ainda não sabemos quem é
 var ANEIS = [
  ["carlos","eunice"],
- [null,"mariaavs","raimundo","lucia"],
+ ["avospat","mariaavs","raimundo","lucia"],
  [null,null,"josealvess","lauravand","jmauricio","mmadalena","joao","raimunda"],
  [null,null,null,null,null,null,null,null,null,null,null,null,"saturnino","minera",null,null],
  [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]
 ];
 var CURTO = {lorrany:"Lorrany",alef:"Alef",carlos:"Carlos Quirino",eunice:"Eunice Prado",raimundo:"Raimundo Nonato",lucia:"Lúcia Prado",
- jmauricio:"José Maurício",mmadalena:"Maria Madalena",joao:"João Damasceno",raimunda:"Raimunda Cordeiro",mariaavs:"Maria Alves",josealvess:"José Alves",lauravand:"Laura Vanderley",saturnino:"Saturnino",minera:"Minera"};
+ jmauricio:"José Maurício",mmadalena:"Maria Madalena",joao:"João Damasceno",raimunda:"Raimunda Cordeiro",avospat:"Damião Quirino",mariaavs:"Maria Alves",josealvess:"José Alves",lauravand:"Laura Vanderley",saturnino:"Saturnino",minera:"Minera"};
 var RODA_IDS = {};
 var rodaEsc=1;
 function polar(r,a){ var t=a*Math.PI/180; return [r*Math.sin(t),-r*Math.cos(t)]; }
