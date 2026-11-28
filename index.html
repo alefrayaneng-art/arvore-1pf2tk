@@ -225,7 +225,11 @@ body{padding-bottom:6rem}
 
 <section class="aba" data-aba="documentos">
 <h2>📜 Documentos que provam</h2>
-<p class="small">Aqui vão aparecer as fotos de documentos de pessoas <b>que já faleceram</b> (certidões antigas, registros de cartório), com números como CPF e RG <b>borrados</b>. Ainda não temos nenhum deste lado: se você tiver uma certidão antiga de avós ou bisavós, mande uma foto!</p>
+<p class="small">Aqui vão aparecer as fotos de documentos de pessoas <b>que já faleceram</b> (certidões antigas, registros de cartório), com números como CPF e RG <b>borrados</b>. Se você tiver uma certidão antiga de avós ou bisavós, mande uma foto!</p>
+<style>.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem;margin:.6rem 0 1rem}.docs figure{margin:0;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:10px;overflow:hidden}.docs img{width:100%;height:150px;object-fit:cover;object-position:top;display:block}.docs figcaption{font-size:.8rem;padding:.4rem .5rem;line-height:1.25}</style>
+<div class="docs">
+<figure><a href="docs/2022_obito_maria_alves_vanderley_e_silva.jpg" target="_blank"><img loading="lazy" src="docs/2022_obito_maria_alves_vanderley_e_silva.jpg" alt="Óbito da vó Maria Alves Vanderley e Silva, 2022"></a><figcaption><b>2022</b>: óbito da vó Maria Alves Vanderley e Silva, Caririaçu/CE (enviado pela Lorrany)</figcaption></figure>
+</div>
 <h2>🔒 Documentos de pessoas vivas (restritos)</h2>
 <p class="small">Estes documentos <b>nós temos guardados</b> e eles ajudaram a montar a árvore. Como são de pessoas vivas, aqui aparece só uma cópia <b>toda borrada</b>, sem nenhum dado. Nada é compartilhado. Se você também quiser mandar os seus documentos, pode ficar tranquilo: eles vão ser tratados do mesmo jeito.</p>
 <div class="docs restritos">
@@ -338,8 +342,11 @@ var P = {
  alef:T("Alef Rayan Souza Valentina","Marido da Lorrany","c",["Casou com a Lorrany em 31/03/2024."],[],"","Está montando esta árvore"),
  carlos:T("Carlos Alberto Alves Quirino","Pai da Lorrany. Juazeiro do Norte/CE","c",["Aparece como pai na certidão de casamento da Lorrany (2024).","Uma rua de Juazeiro do Norte recebeu o nome dele, em homenagem (Lei municipal 6.034/2026)."],["Data e cidade de nascimento.","Os nomes dos pais dele e dos irmãos."],"Quem eram os pais do Carlos? De onde veio a família Quirino?"),
  eunice:T("Maria Eunice Prado Santos Quirino","Mãe da Lorrany. Nasceu em Itapipoca/CE","c",["Aparece como mãe na certidão de casamento da Lorrany (2024).","As carteiras de trabalho dela (1993 e 2018) dão os pais: Raimundo Nonato dos Santos e Lúcia Prado Santos. Hoje assina Maria Eunice Prado Andrade."],["Certidão de nascimento (Itapipoca).","Os irmãos dela."],"Em que ano a família foi de Itapipoca para Juazeiro do Norte?"),
- avospat:T("Pais do Carlos (avós paternos)","Ainda não sabemos","p",[],["Nomes, datas e cidade."],"Quem eram os pais do Carlos Alberto Alves Quirino?"),
- irmaoscarlos:T("Irmãos do Carlos (tios)","Ainda não anotados","p",[],["Nomes e cidades."],"Quantos irmãos o Carlos teve? Quais os nomes?"),
+ avospat:T("Avô paterno (marido da vó Maria)","Ainda não sabemos","p",["Em 2022 a vó Maria já era viúva. Os filhos usam o sobrenome Quirino, que deve vir dele."],["Nome completo, datas e cidade."],"Como se chamava o marido da vó Maria? Era ele o Quirino?"),
+ mariaavs:T("Maria Alves Vanderley e Silva","Provável avó paterna (mãe do Carlos). Caririaçu/CE, por volta de 1934 a 2022","c",["Certidão de óbito lida (enviada pela Lorrany em 28/11/2026): natural de Caririaçu/CE, viúva, faleceu em 20/02/2022, aos 87 anos, no hospital de Caririaçu, e foi sepultada no cemitério do Sítio Monte Serra.","Filha de José Alves da Silva e Laura Vanderley.","Filhos citados no óbito: Laura Alves Teotonio, José Alves Quirino, José Cícero Alves Quirino, Josefa Alves Rattes, Maria Auxiliadora Alves Vidal e Helena Alves Quirino."],["Confirmar em documento que ela é a mãe do Carlos: o nome dele não aparece entre os filhos citados no óbito.","O nome do marido."],"A vó Maria era a mãe do Carlos? O Carlos já tinha falecido em 2022?"),
+ josealvess:T("José Alves da Silva","Bisavô (pai da vó Maria)","c",["Aparece como pai no óbito da vó Maria (2022)."],["Datas, cidade e os pais dele."],"Alguém lembra do bisavô José Alves?"),
+ lauravand:T("Laura Vanderley","Bisavó (mãe da vó Maria)","c",["Aparece como mãe no óbito da vó Maria (2022)."],["Datas, cidade e os pais dela."],"De onde vinha a família Vanderley?"),
+ irmaoscarlos:T("Irmãos do Carlos (tios)","Filhos da vó Maria","p",["Pelo óbito da vó Maria (2022): Laura Alves Teotonio, José Alves Quirino, José Cícero Alves Quirino, Josefa Alves Rattes, Maria Auxiliadora Alves Vidal e Helena Alves Quirino."],["Confirmar que são irmãos do Carlos.","Cidades e famílias de cada um."],"Faltou algum irmão do Carlos?"),
  raimundo:T("Raimundo Nonato dos Santos","Avô materno. Nasceu em 1954, Itapipoca/CE","c",["Certidão de casamento lida: filho de José Maurício dos Santos e Maria Madalena dos Santos.","Casou com a Lúcia em 16/05/1974, em Itapipoca/CE."],["Os irmãos dele."],""),
  lucia:T("Lúcia Cordeiro Prado (Lúcia Prado Santos)","Avó materna. Nasceu em 1956, Itapipoca/CE","c",["Certidão de casamento lida: filha de João Damasceno Prado e Raimunda Cordeiro Prado.","Em 1974 a mãe dela, Raimunda, já tinha falecido."],["Os irmãos dela."],""),
  irmaoseunice:T("Irmãos da Eunice (filhos de Raimundo e Lúcia)","Tios da Lorrany","p",[],["Nomes, datas e cidades."],"Quantos filhos o Raimundo e a Lúcia tiveram?"),
@@ -353,18 +360,20 @@ var P = {
 // Montagem: cada grupo é uma lista de "linhas"; cada linha é uma lista de casais (arrays de ids)
 var G = {
  nucleo:[["Lorrany e Alef",[["lorrany","alef"]]],["Pais",[["carlos","eunice"]]]],
- quirino:[["Avós paternos",[["avospat"]]],["Pai",[["carlos"]]],["Irmãos do Carlos (tios)",[["irmaoscarlos"]]]],
+ quirino:[["Bisavós (pais da vó Maria)",[["josealvess","lauravand"]]],["Avós paternos",[["avospat","mariaavs"]]],["Pai",[["carlos"]]],["Irmãos do Carlos (tios)",[["irmaoscarlos"]]]],
  prado:[["Trisavós (pista, a confirmar)",[["saturnino","minera"]]],["Bisavós",[["jmauricio","mmadalena"],["joao","raimunda"]]],["Avós maternos",[["raimundo","lucia"]]],["Mãe",[["eunice"]]],["Irmãos da Eunice (tios)",[["irmaoseunice"]]]]
 };
 var HIST = [
  {t:"🏷️ A rua com o nome do Carlos",x:"Em Juazeiro do Norte, uma rua recebeu o nome de Carlos Alberto Alves Quirino, pai da Lorrany, em homenagem a ele (Lei municipal 6.034/2026). Queremos guardar a história dele.",q:"O que o Carlos fazia? Que lembranças vocês têm dele?"},
  {t:"🚚 De Itapipoca para Juazeiro do Norte",x:"Os avós maternos e a mãe da Lorrany são de Itapipoca, no litoral do Ceará. A Lorrany nasceu em Juazeiro do Norte, no Cariri. Ainda não sabemos quando nem por que a família mudou.",q:"Quem mudou primeiro? Em que ano? Por quê?"},
  {t:"🧓 O bisavô João Damasceno e a Raulinda",x:"Há o registro de um João Damasceno Prado, de Itapipoca (1920–1991), casado com uma Raulinda. Pode ser o bisavô, que ficou viúvo da Raimunda e casou de novo. Ainda não está provado.",q:"A família lembra de uma Raulinda? E da bisavó Raimunda?"},
+ {t:"🌵 A vó Maria, de Caririaçu",x:"A certidão de óbito mandada pela Lorrany mostra a vó Maria Alves Vanderley e Silva, de Caririaçu (CE), que morreu em 2022 aos 87 anos. Era filha de José Alves da Silva e Laura Vanderley e deixou filhos com o sobrenome Alves Quirino.",q:"Que lembranças vocês têm da vó Maria? Como era a casa dela no Cariri?"},
  {t:"🔤 De onde vem o sobrenome Quirino",x:"Ainda não sabemos nada sobre a origem da família Quirino. Toda lembrança ajuda: de onde vieram, quem foram os mais velhos, apelidos.",q:"Quem era o Quirino mais antigo de que vocês ouviram falar?"}
 ];
 var TAREFAS = [
  ["Certidão de nascimento da Lorrany","Ela traz os quatro avós e abre os dois lados da árvore."],
- ["Certidão de nascimento (ou de casamento) do Carlos","Mostra os pais dele, os avós paternos da Lorrany."],
+ ["Certidão de nascimento (ou de casamento) do Carlos","Mostra os pais dele e confirma que a vó Maria Alves Vanderley e Silva é a mãe dele."],
+ ["Nome do marido da vó Maria (o avô Quirino)","Ela era viúva em 2022."],
  ["Certidão de nascimento da Eunice (Itapipoca)","Confirma em registro os avós Raimundo e Lúcia."],
  ["Data e lugar do falecimento da bisavó Raimunda Cordeiro Prado","Ela já tinha falecido em 1974."],
  ["Nomes dos irmãos da Eunice e do Carlos","Com datas e cidades, se souber."],
@@ -505,13 +514,13 @@ function verNoMapa(id){
 // null = ainda não sabemos quem é
 var ANEIS = [
  ["carlos","eunice"],
- [null,null,"raimundo","lucia"],
- [null,null,null,null,"jmauricio","mmadalena","joao","raimunda"],
+ [null,"mariaavs","raimundo","lucia"],
+ [null,null,"josealvess","lauravand","jmauricio","mmadalena","joao","raimunda"],
  [null,null,null,null,null,null,null,null,null,null,null,null,"saturnino","minera",null,null],
  [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]
 ];
 var CURTO = {lorrany:"Lorrany",alef:"Alef",carlos:"Carlos Quirino",eunice:"Eunice Prado",raimundo:"Raimundo Nonato",lucia:"Lúcia Prado",
- jmauricio:"José Maurício",mmadalena:"Maria Madalena",joao:"João Damasceno",raimunda:"Raimunda Cordeiro",saturnino:"Saturnino",minera:"Minera"};
+ jmauricio:"José Maurício",mmadalena:"Maria Madalena",joao:"João Damasceno",raimunda:"Raimunda Cordeiro",mariaavs:"Maria Alves",josealvess:"José Alves",lauravand:"Laura Vanderley",saturnino:"Saturnino",minera:"Minera"};
 var RODA_IDS = {};
 var rodaEsc=1;
 function polar(r,a){ var t=a*Math.PI/180; return [r*Math.sin(t),-r*Math.cos(t)]; }
@@ -644,13 +653,14 @@ var LUG = [
  ["Juazeiro do Norte (CE)",-7.21,-39.31,"quirino","c","A Lorrany nasceu aqui em 1998. Uma rua da cidade tem o nome do pai dela, Carlos Alberto Alves Quirino.","Certidão de casamento da Lorrany; Lei municipal 6.034/2026"],
  ["Itapipoca (CE)",-3.49,-39.58,"prado","c","Os avós Raimundo (1954) e Lúcia (1956) nasceram aqui e se casaram aqui em 16/05/1974. A mãe, Eunice, também nasceu aqui.","Certidão de casamento de 1974 e carteira de trabalho da Eunice"],
  ["Amontada (CE)",-3.36,-39.83,"prado","c","A carteira de trabalho da Eunice foi emitida aqui em 1993.","Carteira de trabalho (1993)"],
+ ["Caririaçu (CE)",-7.04,-39.28,"quirino","c","A vó Maria Alves Vanderley e Silva nasceu aqui, morreu aqui em 2022 e foi sepultada no Sítio Monte Serra.","Certidão de óbito da vó Maria (2022)"],
  ["Engenheiro Coelho (SP)",-22.49,-47.21,"todos","c","A Lorrany e o Alef se casaram aqui em 2024.","Certidão de casamento (2024)"]
 ];
 // caminhos de cada ramo (índices de LUG, em ordem de tempo)
-var CAM = {quirino:[0,3], prado:[1,2,0]};
+var CAM = {quirino:[3,0,4], prado:[1,2,0]};
 var COR = {quirino:"#1f5fbf", prado:"#7a3fa8", todos:"#2d2a26"};
 // pessoa -> lugares (índices de LUG)
-var LP = {lorrany:[0,3],alef:[3],carlos:[0],eunice:[1,2,0],raimundo:[1],lucia:[1],jmauricio:[1],mmadalena:[1],joao:[1],raimunda:[1],saturnino:[1],minera:[1]};
+var LP = {lorrany:[0,4],alef:[4],carlos:[0],mariaavs:[3],josealvess:[3],lauravand:[3],eunice:[1,2,0],raimundo:[1],lucia:[1],jmauricio:[1],mmadalena:[1],joao:[1],raimunda:[1],saturnino:[1],minera:[1]};
 var mapa=null, camadas={}, MARC={};
 function iniciarMapa(){
   document.getElementById("listaLugares").innerHTML=LUG.map(function(l){
@@ -698,7 +708,7 @@ function UNK(t){ return {unk:t,children:[]}; }
 var GRAFO=null;
 function montarTree(){
   return {id:"lorrany",children:[
-    PS("carlos",[PS("avospat"),GR("Irmãos do Carlos (tios)",["irmaoscarlos"])]),
+    PS("carlos",[PS("avospat"),PS("mariaavs",[PS("josealvess"),PS("lauravand")]),GR("Irmãos do Carlos (tios)",["irmaoscarlos"])]),
     PS("eunice",[
       PS("raimundo",[PS("jmauricio",[UNK("Pais de José Maurício dos Santos")]),PS("mmadalena",[UNK("Pais de Maria Madalena dos Santos")])]),
       PS("lucia",[PS("joao",[PS("saturnino"),PS("minera")]),PS("raimunda",[UNK("Pais de Raimunda Cordeiro Prado")])]),
