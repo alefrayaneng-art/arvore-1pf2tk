@@ -526,10 +526,10 @@ var ANEIS = [
  ["avospat","mariaavs","raimundo","lucia"],
  [null,null,"josealvess","lauravand","jmauricio","mmadalena","joao","raimunda"],
  [null,null,null,null,null,null,null,null,null,null,null,null,"saturnino","minera","jpinto","mcordeiro"],
- [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]
+ [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"jlopes","alopes","jcarneiro","acarneiro",null,null,"ismael","luzia"]
 ];
 var CURTO = {lorrany:"Lorrany",alef:"Alef",carlos:"Carlos Quirino",eunice:"Eunice Prado",raimundo:"Raimundo Nonato",lucia:"Lúcia Prado",
- jmauricio:"José Maurício",mmadalena:"Maria Madalena",joao:"João Damasceno",raimunda:"Raimunda Cordeiro",avospat:"Damião Quirino",mariaavs:"Maria Alves",josealvess:"José Alves",lauravand:"Laura Vanderley",saturnino:"Saturnino",minera:"Minervina",jpinto:"José Pinto",mcordeiro:"Maria Cordeiro"};
+ jmauricio:"José Maurício",mmadalena:"Maria Madalena",joao:"João Damasceno",raimunda:"Raimunda Cordeiro",avospat:"Damião Quirino",mariaavs:"Maria Alves",josealvess:"José Alves",lauravand:"Laura Vanderley",saturnino:"Saturnino",minera:"Minervina",jpinto:"José Pinto",mcordeiro:"Maria Cordeiro",jlopes:"José Lopes",alopes:"Anna Lopes",jcarneiro:"João Carneiro",acarneiro:"Anna Carneiro",ismael:"Esmael",luzia:"Luiza Lídia"};
 var RODA_IDS = {};
 var rodaEsc=1;
 function polar(r,a){ var t=a*Math.PI/180; return [r*Math.sin(t),-r*Math.cos(t)]; }
@@ -540,7 +540,7 @@ function setor(r1,r2,a1,a2){
 function quemDesconhecido(n,i){
   // descobre de quem é pai/mãe o pedaço vazio
   var filho=ANEIS[n-2]?ANEIS[n-2][Math.floor(i/2)]:null;
-  if(n===5){ filho=ANEIS[3][i]; return filho?"Pais de "+P[filho].n:"Antepassados (ainda não sabemos)"; }
+  if(n===5){ filho=ANEIS[3][Math.floor(i/2)]; return filho?((i%2===0?"Pai de ":"Mãe de ")+P[filho].n):"Antepassado (ainda não sabemos)"; }
   if(!filho) return "Antepassado (ainda não sabemos)";
   return (i%2===0?"Pai de ":"Mãe de ")+P[filho].n;
 }
@@ -548,13 +548,13 @@ function desenharRoda(){
   var R=[0,72,148,224,300,380,460], FS=[0,22,19,15,13,12];
   var h='<svg viewBox="-470 -470 940 940" width="100%" style="max-width:'+Math.round(900*rodaEsc)+'px;min-width:'+Math.round(560*rodaEsc)+'px" role="img" aria-label="Roda da família">';
   for(var n=1;n<=5;n++){
-    var lista=ANEIS[n-1], qtd=(n===5)?16:Math.pow(2,n), span=360/qtd;
+    var lista=ANEIS[n-1], qtd=Math.pow(2,n), span=360/qtd;
     for(var i=0;i<qtd;i++){
       var id=lista[i], a1=180+i*span, a2=a1+span, mid=a1+span/2;
-      if(n>=5 && !ANEIS[3][i]) {/* sem filho conhecido: pedaço vazio claro */}
+      if(n>=5 && !ANEIS[3][Math.floor(i/2)]) {/* sem filho conhecido: pedaço vazio claro */}
       var cor,borda,txt,acao;
       if(id){ var p=P[id]; cor=p.s==="c"?"#4caf50":"#ffb04a"; txt=CURTO[id]||p.n; acao="abrir('"+id+"')"; RODA_IDS[id]=1; }
-      else { cor=(n>=4 && n===4 ? (ANEIS[2][Math.floor(i/2)]?"#d9d9d9":"#efefef") : (ANEIS[3][i]?"#d9d9d9":"#efefef")); txt="?"; acao="abrirDesconhecido('"+quemDesconhecido(n,i).replace(/'/g,"\\'")+"')"; }
+      else { cor=(n>=4 && n===4 ? (ANEIS[2][Math.floor(i/2)]?"#d9d9d9":"#efefef") : (ANEIS[3][Math.floor(i/2)]?"#d9d9d9":"#efefef")); txt="?"; acao="abrirDesconhecido('"+quemDesconhecido(n,i).replace(/'/g,"\\'")+"')"; }
       h+='<path d="'+setor(R[n],R[n+1]-2,a1,a2)+'" fill="'+cor+'" '+(id?'data-id="'+id+'"':'')+' tabindex="0" onclick="'+acao+'" onkeydown="if(event.key===\'Enter\')'+acao.replace(/"/g,'&quot;')+'"><title>'+(id?P[id].n:quemDesconhecido(n,i))+'</title></path>';
       // texto
       var rm=(R[n]+R[n+1])/2, pt=polar(rm,mid), rot, fs=FS[n];
